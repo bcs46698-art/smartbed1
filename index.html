@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Bed</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f5f7ff;
+    overflow:hidden;
+}
+
+/* ================= PAGES ================= */
+
+.page{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+    opacity:0;
+    visibility:hidden;
+    transition:.6s ease;
+    overflow-y:auto;
+}
+
+.page.active{
+    opacity:1;
+    visibility:visible;
+}
+
+/* ================= HOME ================= */
+
+#homePage{
+    background-image:url("bed1.png");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.hero-content{
+    text-align:center;
+    padding:25px;
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    width:90%;
+    max-width:400px;
+}
+
+.hero-content h1{
+    color:white;
+    font-size:36px;
+    margin-bottom:15px;
+}
+
+.hero-content p{
+    color:white;
+    line-height:1.6;
+    margin-bottom:25px;
+}
+
+.discover-btn{
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:70px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:0 20px;
+
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(20px);
+
+    z-index:1000;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.navbar-title,
+.logo{
+    color:#4f46e5;
+    font-size:24px;
+    font-weight:bold;
+}
+
+/* ================= MENU ================= */
+
+.menu-btn{
+    width:50px;
+    height:50px;
+
+    border:none;
+    border-radius:12px;
+
+    background:rgba(255,255,255,.3);
+
+    font-size:24px;
+    color:#4f46e5;
+
+    cursor:pointer;
+}
+
+.menu-btn:hover{
+    transform:scale(1.05);
+}
+
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+    position:fixed;
+
+    top:0;
+    left:-270px;
+
+    width:250px;
+    height:100vh;
+
+    background:white;
+
+    transition:.4s;
+
+    z-index:3000;
+
+    box-shadow:5px 0px 20px rgba(0,0,0,.15);
+}
+
+.sidebar.show{
+    left:0;
+}
+
+.sidebar-header{
+    text-align:center;
+    padding:30px 10px;
+}
+
+.sidebar-logo{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.sidebar a{
+    display:block;
+
+    padding:18px 25px;
+
+    font-size:18px;
+
+    text-decoration:none;
+
+    color:#4f46e5;
+}
+
+.sidebar a:hover{
+    background:#f3f3f3;
+}
+/* ================= CART ================= */
+
+.cart-container{
+    font-size:22px;
+    color:#4f46e5;
+    font-weight:bold;
+}
+
+#cartCount{
+    background:#7c3aed;
+    color:white;
+
+    padding:2px 7px;
+
+    border-radius:15px;
+
+    font-size:14px;
+}
+
+/* ================= PRODUCT GRID ================= */
+
+.product-grid{
+
+    padding-top:90px;
+
+    width:95%;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:15px;
+
+    padding-bottom:30px;
+}
+/* ================= PRODUCT CARD ================= */
+
+.product-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+
+    transition:.3s;
+
+    cursor:pointer;
+}
+
+.product-card:hover{
+    transform:translateY(-5px);
+}
+
+.product-card img{
+
+    width:100%;
+    height:180px;
+
+    object-fit:cover;
+}
+
+.product-card h3{
+
+    padding:12px;
+
+    text-align:center;
+
+    color:#4f46e5;
+}
+/* ================= FEATURES ================= */
+
+.features-grid{
+
+    padding-top:100px;
+
+    width:95%;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:1fr;
+
+    gap:20px;
+}
+
+.feature-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.feature-card img{
+
+    width:100%;
+
+    height:230px;
+
+    object-fit:cover;
+}
+
+.feature-card h3{
+
+    padding:15px;
+
+    text-align:center;
+
+    color:#4f46e5;
+}
+
+/* ================= DETAILS ================= */
+
+.details-container{
+
+    padding-top:100px;
+
+    width:90%;
+
+
+    margin:auto;
+
+    text-align:center;
+}
+
+.detail-image{
+
+    width:100%;
+
+    max-width:350px;
+
+    border-radius:20px;
+
+    height:260px;
+
+    object-fit:cover;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+#detailName{
+    margin-top:20px;
+    color:#4f46e5;
+}
+
+.rating{
+    margin-top:10px;
+    font-size:22px;
+}
+
+#detailDescription{
+    margin-top:15px;
+    line-height:1.7;
+    color:#555;
+}
+
+.price{
+
+    margin-top:20px;
+
+    font-size:32px;
+
+    font-weight:bold;
+
+    color:#7c3aed;
+}
+
+.add-btn,
+.add-to-cart{
+
+    margin-top:20px;
+
+    padding:15px 35px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);
+
+    color:white;
+
+    cursor:pointer;
+}
+
+/* ================= BACK BUTTON ================= */
+
+.back-btn{
+
+    position:fixed;
+
+    top:15px;
+
+    left:15px;
+
+    z-index:1500;
+
+    border:none;
+
+    border-radius:30px;
+
+    padding:10px 20px;
+
+    background:#4f46e5;
+
+    color:white;
+
+    cursor:pointer;
+}
+
+/* ================= REVIEWS ================= */
+
+.reviews-container{
+
+    padding-top:90px;
+
+    width:90%;
+
+    margin:auto;
+}
+
+.reviews-container h2{
+
+    text-align:center;
+
+    color:#4f46e5;
+
+    margin-bottom:25px;
+}
+
+.review-card{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:20px;
+
+    margin-bottom:15px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+/* ================= CONTACT ================= */
+
+.contact-container{
+
+    padding-top:100px;
+
+    width:90%;
+
+    margin:auto;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+}
+
+.contact-container h2{
+
+    text-align:center;
+
+    color:#4f46e5;
+}
+
+
+.contact-container input,
+.contact-container textarea{
+
+    padding:15px;
+
+    border:1px solid #ddd;
+
+    border-radius:15px;
+
+    resize:none;
+}
+
+.contact-container textarea{
+
+    height:150px;
+}
+
+.send-btn{
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:#4f46e5;
+
+    color:white;
+
+    cursor:pointer;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+
+    position:fixed;
+
+    bottom:0;
+
+    width:100%;
+
+    text-align:center;
+
+    padding:10px;
+
+    background:white;
+
+    box-shadow:0 -2px 10px rgba(0,0,0,.1);
+}
+
+
+.contact-container input,
+.contact-container textarea{
+
+    padding:15px;
+
+    border:1px solid #ddd;
+
+    border-radius:15px;
+
+    resize:none;
+}
+
+.contact-container textarea{
+
+    height:150px;
+}
+
+.send-btn{
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:#4f46e5;
+
+    color:white;
+
+    cursor:pointer;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+
+    position:fixed;
+
+    bottom:0;
+
+    width:100%;
+
+    text-align:center;
+
+    padding:10px;
+
+    background:white;
+
+    box-shadow:0 -2px 10px rgba(0,0,0,.1);
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:480px){
+
+.hero-content h1{
+    font-size:28px;
+}
+
+.product-card img{
+    height:150px;
+}
+
+.detail-image{
+    height:220px;
+}
+
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.6);
+    z-index:9999;
+}
+ 
+.modal-content{
+    background:#fff;
+    width:90%;
+    max-width:450px;
+    margin:50px auto;
+    padding:20px;
+    border-radius:15px;
+}
+ 
+.modal-content input{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    box-sizing:border-box;
+}
+ 
+.close{
+    float:right;
+    cursor:pointer;
+    font-size:28px;
+}
+ 
+.modal-content button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#0077ff;
+    color:white;
+    cursor:pointer;
+}
+ 
+
+</style>
+</head>
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="sidebar-header">
+
+        <img src="bed.jpg" class="sidebar-logo">
+
+        <h2>Smart Bed</h2>
+
+    </div>
+
+    <a href="#" onclick="openPage('productsPage')">
+        Products
+    </a>
+
+    <a href="#" onclick="openPage('contactPage')">
+        Contact Us
+    </a>
+
+    <a href="#" onclick="openPage('reviewsPage')">
+        Reviews
+    </a>
+   <a href="#" onclick="openPage('homePage')">
+        Home
+    </a>
+</div>
+
+<!-- ================= HOME PAGE ================= -->
+
+<section class="page active" id="homePage">
+
+    <div class="hero-content">
+
+        <h1>
+            Smart Sleep, Smarter Life
+        </h1>
+
+        <p>
+            Discover intelligent beds designed for modern comfort.
+        </p>
+
+        <button
+        class="discover-btn"
+        onclick="openPage('productsPage')">
+
+            Find Your Comfort
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ================= PRODUCTS PAGE ================= -->
+
+<section class="page" id="productsPage">
+
+<header class="navbar">
+
+    <button
+    class="menu-btn"
+    onclick="toggleSidebar()">
+
+        ☰
+
+    </button>
+
+    <div class="navbar-title">
+
+        Smart Bed
+
+    </div>
+
+    <div class="cart-container" onclick="openCartModal()">
+    🛒 <span id="cartCount">0</span>
+</div>
+
+</header>
+
+<div class="product-grid">
+
+   
+
+ 
+
+    <div
+    class="product-card"
+    onclick="showDetails(2)">
+
+       
+
+    </div>
+
+    <div
+    class="product-card"
+    onclick="showDetails(3)">
+
+       
+    </div>
+
+     <div
+    class="product-card"
+    onclick="showDetails(3)">
+
+     
+
+    </div>
+
+ <div
+    class="product-card"
+    onclick="showDetails(3)">
+
+       
+
+    </div>
+
+    <div
+    class="product-card"
+    onclick="showDetails(3)">
+
+      
+
+    </div>
+
+ <div
+ class="product-card"
+    onclick="showDetails(4)">
+ </div>
+
+</div>
+
+</section>
+
+<!-- ================= PRODUCT DETAILS ================= -->
+
+<section class="page" id="detailsPage">
+
+<button
+class="back-btn"
+onclick="openPage('productsPage')">
+
+    ← Back
+
+</button>
+
+<div class="details-container">
+
+    <img
+    id="detailImage"
+    class="detail-image">
+
+    <h1 id="detailName"></h1>
+
+    <div
+    id="detailRating"
+    class="rating">
+    </div>
+
+    <p id="detailDescription"></p>
+
+    <div
+    id="detailPrice"
+    class="price">
+    </div>
+
+    <button
+    onclick="addToCart()"
+    class="add-btn">
+
+        Add To Cart
+
+    </button>
+
+</div>
+
+</section>
+
+<!-- ================= FEATURES PAGE ================= -->
+
+<section class="page" id="featuresPage">
+
+<header class="navbar">
+
+    <button
+    class="menu-btn"
+    onclick="toggleSidebar()">
+
+        ☰
+
+    </button>
+
+  
+
+</header>
+
+
+
+
+
+<button
+class="goto-products"
+onclick="openPage('productsPage')">
+
+    Explore Products
+
+</button>
+
+</section>
+
+<!-- ================= REVIEWS PAGE ================= -->
+
+<section class="page" id="reviewsPage">
+
+<button
+class="back-btn"
+onclick="openPage('productsPage')">
+
+    ← Back
+
+</button>
+
+<div class="reviews-container">
+
+    <h2>
+        Customer Reviews
+    </h2>
+
+    <div class="review-card">
+
+        ⭐⭐⭐⭐⭐
+
+        <p>
+            Incredible comfort and premium quality.
+        </p>
+
+    </div>
+
+    <div class="review-card">
+
+        ⭐⭐⭐⭐⭐
+
+        <p>
+            Best smart bed technology available.
+        </p>
+
+    </div>
+
+    <div class="review-card">
+
+        ⭐⭐⭐⭐☆
+
+        <p>
+            Great experience with intelligent sleep tracking.
+        </p>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- ================= CONTACT PAGE ================= -->
+
+<section class="page" id="contactPage">
+
+<button
+class="back-btn"
+onclick="openPage('productsPage')">
+
+    ← Back
+
+</button>
+
+<div class="contact-container">
+
+    <h2>
+        Contact Us
+    </h2>
+  <h2 style="font-size: 16px;">
+       Note: You can request to customize your bed with the specifications you want.
+    </h2>
+    <input
+    type="text"
+    placeholder="Your Name">
+
+    <input
+    type="email"
+    placeholder="Your Email">
+
+    <textarea
+    placeholder="Your Message">
+    </textarea>
+
+    <button class="send-btn">
+
+        Send Message
+
+    </button>
+
+</div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<div id="cartModal" class="modal">
+ 
+    <div class="modal-content">
+ 
+        <span class="close" onclick="closeCartModal()">&times;</span>
+ 
+        <h2>Checkout</h2>
+ 
+        <p>
+            Orders: <span id="orderCount">0</span>
+        </p>
+ 
+        <p>
+            Total Price: $<span id="totalPrice">0</span>
+        </p>
+ 
+        <input
+            type="text"
+            id="customerName"
+            placeholder="Full Name">
+ 
+        <input
+            type="tel"
+            id="phone"
+            placeholder="Phone Number">
+ 
+        <input
+            type="text"
+            id="address"
+            placeholder="Address">
+ 
+        <h3>Card Payment</h3>
+ 
+        <input
+            type="text"
+            placeholder="Card Number">
+ 
+        <input
+            type="text"
+            placeholder="MM/YY">
+ 
+        <input
+            type="text"
+            placeholder="CVV">
+ 
+        <button onclick="confirmOrder()">
+            Confirm Order
+        </button>
+ 
+    </div>
+ 
+</div>
+ 
+
+
+<script >
+
+    // ================= PRODUCTS =================
+
+const products = [
+
+{
+    name:"AeroSleep Lite Smart Bed",
+    image:"cheepbed.webp",
+    price:"1,750$",
+    rating:"⭐⭐⭐⭐⭐",
+    description:"An affordable everyday smart bed combining sleek minimalist design with essential sleep tech. Features non-contact sleep tracking, sunrise-simulation headboard lighting, motion-activated under-bed nightlights, silent vibration alarms, and integrated wireless charging."},
+
+{
+    name:"AeroSleep Core Smart Bed",
+    image:"norbed.webp",
+    price:"2,350$",
+    rating:"⭐⭐⭐⭐⭐",
+    description:"A minimalist everyday smart bed built for modern homes. Features dual-zone active heating and cooling, built-in sleep-stage tracking, sunrise-simulation ambient headboard lighting, bedside USB-C charging, and spacious under-bed storage."},
+
+{
+    name:" CareEase Senior Assist Bed",
+    image:"oldbed.webp",
+    price:"2,100$",
+    rating:"⭐⭐⭐⭐⭐",
+    description:"An ergonomic adjustable smart bed designed for senior safety and independence. Equipped with quiet motorized elevation, retractable side rails, large-button remote, motion-activated under-bed nightlights, and non-contact vital sign and fall-prevention alerts."
+},
+
+
+{
+    name:"StudyLoft Smart Pod",
+    image:"schbed.webp",
+    price:"990$",
+    rating:"⭐⭐⭐⭐⭐",
+    description:"A space-saving smart loft bed tailored for students. Features an integrated ergonomic study desk with built-in wireless charging, USB-C ports, touch-controlled task lighting, and a silent vibrating wake-up alarm."
+},
+{
+    name:"LuminaFloat Smart Bed",
+    image:"bed2.jpg",
+    price:"2,400$",
+    rating:"⭐⭐⭐⭐⭐",
+    description:"A modern smart bed featuring a dark charcoal upholstered frame, warm floating under-bed LED lighting, a vertical tufted headboard, integrated side charging docks with glowing rings, and a built-in digital control panel—delivering sleek style and everyday convenience at an attractive mid-range price."},
+{
+    name:"Sovereign Flagship Cinema Bed",
+    image:"luxbed.webp",
+    price:"6,800$",
+    rating:"⭐⭐⭐⭐⭐",
+    description:"An ultra-luxury flagship smart bed combining zero-gravity ergonomics with a private home theater. Includes a motorized pop-up 4K screen, integrated spatial soundbar, AI anti-snore elevation, multi-zone massage, and ambient architectural lighting."}
+
+   , {
+    name:"Aura Luxe Pod",
+    image:"higlevelbed.webp",
+    price:"7,400$",
+    rating:"⭐⭐⭐⭐⭐",
+    description:"An refined luxury smart bed crafted with rich upholstery, sculpted architectural lines, and warm ambient lighting that elevates the entire bedroom atmosphere. Designed for effortless comfort and modern convenience, it pairs an ergonomic adjustable support system with intuitive touch and smart controls, integrated power and wireless charging, and subtle nighttime illumination—delivering true luxury appeal and everyday refinement."},
+{
+    name:"instrutions",
+    image:"bed.jpg",
+    price:"8.5K views",
+    ratting:null,
+    description:"Customize it your way : choose your preferred features and design with real-time pricing, where removing any item reduces the cost. To place an order, reach out via our website account. Thanks for visiting."
+}
+];
+
+// ================= CART =================
+
+let cart = JSON.parse(
+localStorage.getItem("smartBedCart")
+) || [];
+
+let currentProduct = null;
+
+// ================= INITIALIZE =================
+
+window.onload = () => {
+
+    updateCartCounter();
+cart = [];
+    localStorage.removeItem("smartBedCart");
+
+    updateCartCounter();
+};
+
+// ================= SIDEBAR =================
+
+function toggleSidebar(){
+
+    document
+    .getElementById("sidebar")
+    .classList
+    .toggle("show");
+
+}
+
+// ================= PAGE NAVIGATION =================
+
+function openPage(pageId){
+
+    const pages =
+    document.querySelectorAll(".page");
+
+    pages.forEach(page => {
+
+        page.classList.remove("active");
+
+    });
+
+    document
+    .getElementById(pageId)
+    .classList
+    .add("active");
+
+    document
+    .getElementById("sidebar")
+    .classList
+    .remove("show");
+
+}
+
+// ================= PRODUCT GRID =================
+
+const productGrid =
+document.querySelector(".product-grid");
+
+if(productGrid){
+
+    products.forEach((product,index)=>{
+
+        productGrid.innerHTML += `
+
+        <div class="product-card"
+        onclick="showDetails(${index})">
+
+            <img
+            src="${product.image}"
+            alt="${product.name}">
+
+            <h3>
+                ${product.name}
+            </h3>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+// ================= DETAILS PAGE =================
+
+function showDetails(index){
+
+    currentProduct = index;
+    const product = products[index];
+
+    document.getElementById("detailImage").src = product.image;
+    document.getElementById("detailName").innerText = product.name;
+    document.getElementById("detailDescription").innerText = product.description;
+    document.getElementById("detailPrice").innerText = product.price;
+
+    const rating = document.getElementById("detailRating");
+    const addBtn = document.querySelector(".add-btn");
+
+    // البطاقة الأخيرة (التوجيهات)
+    if(product.name === "instrutions"){
+        rating.style.display = "none";
+        addBtn.style.display = "none";
+    }else{
+        rating.style.display = "block";
+        rating.innerText = product.rating;
+
+        addBtn.style.display = "inline-block";
+    }
+
+    openPage("detailsPage");
+}
+
+// ================= ADD TO CART =================
+
+function addToCart(){
+
+    if(currentProduct === null)
+    return;
+
+    cart.push(
+    products[currentProduct]
+    );
+
+    localStorage.setItem(
+    "smartBedCart",
+    JSON.stringify(cart)
+    );
+
+    updateCartCounter();
+
+    alert(
+    products[currentProduct].name +
+    " added to cart!"
+    );
+
+}
+
+// ================= CART COUNTER =================
+
+function updateCartCounter(){
+
+    const counter =
+    document.getElementById("cartCount");
+
+    if(counter){
+
+        counter.innerText =
+        cart.length;
+
+    }
+
+}
+
+// ================= CONTACT FORM =================
+
+const sendButton =
+document.querySelector(".send-btn");
+
+if(sendButton){
+
+    sendButton.addEventListener("click",()=>{
+
+        alert(
+        "Thank you! Your message has been sent."
+        );
+
+    });
+
+}
+
+// ================= CLOSE SIDEBAR ON OUTSIDE CLICK =================
+
+document.addEventListener("click",(event)=>{
+
+    const sidebar =
+    document.getElementById("sidebar");
+
+    const menuBtn =
+    document.querySelector(".menu-btn");
+
+    if(
+        sidebar &&
+        !sidebar.contains(event.target) &&
+        menuBtn &&
+        !menuBtn.contains(event.target)
+    ){
+
+        sidebar.classList.remove("show");
+
+    }
+
+});
+function openCartModal(){
+
+    document.getElementById("orderCount").textContent =
+    cart.length;
+
+    let total = 0;
+
+    cart.forEach(item => {
+        total += parseFloat(
+            item.price.replace("$","").replace(",","")
+        );
+    });
+
+    document.getElementById("totalPrice").textContent =
+    total.toLocaleString();
+
+    document.getElementById("cartModal").style.display =
+    "block";
+}
+
+function closeCartModal(){
+    document.getElementById("cartModal").style.display =
+    "none";
+}
+
+function confirmOrder(){
+
+    const name =
+    document.getElementById("customerName").value;
+
+    if(name.trim() === ""){
+        alert("Please enter your name");
+        return;
+    }
+
+    alert("Order submitted successfully!");
+
+    cart = [];
+    localStorage.removeItem("smartBedCart");
+
+    updateCartCounter();
+
+    closeCartModal();
+}
+</script>
+
+</body>
+</html>
